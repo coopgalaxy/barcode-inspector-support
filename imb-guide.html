@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical guide to the USPS Intelligent Mail barcode fields displayed by Barcode Inspector.">
+  <meta name="description" content="A practical guide to the USPS postal barcodes Barcode Inspector reads, from IMb and IMpb to tray labels, FIM and POSTNET, and the fields it displays.">
   <meta name="theme-color" content="#092638">
-  <title>USPS Intelligent Mail Barcode Guide — Barcode Inspector</title>
+  <title>USPS Postal Barcode Guide — Barcode Inspector</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">|||</span><span>Barcode Inspector</span></a>
       <div class="nav-links">
         <a href="quick-start.html">Quick Start</a>
-        <a href="imb-guide.html" aria-current="page">IMb Guide</a>
+        <a href="imb-guide.html" aria-current="page">Postal Guide</a>
         <a href="sharing.html">Export Data</a>
         <a href="premium.html">Premium</a>
         <a href="faq.html">FAQ</a>
@@ -26,13 +26,30 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Field guide</p>
-        <h1>Understand what the 65 bars actually encode.</h1>
-        <p>Barcode Inspector translates the four-state USPS Intelligent Mail pattern into its numeric value, tracking fields, routing fields, and physical barcode information.</p>
+        <p class="eyebrow">Postal Guide</p>
+        <h1>Understand the barcodes on your mail.</h1>
+        <p>Which USPS barcodes Barcode Inspector reads, where each one appears, and what its fields mean, with a closer look at the 65-bar Intelligent Mail barcode.</p>
       </div>
     </section>
 
     <div class="content">
+      <h2>Barcodes the Postal Scanner reads</h2>
+      <table class="data-table">
+        <thead><tr><th>Barcode</th><th>Where you find it</th><th>What Barcode Inspector shows</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Intelligent Mail barcode (IMb)</strong></td><td>The 65-bar barcode on letters, cards and flats</td><td>Tracking, service, Mailer ID, serial number, routing ZIP Code and delivery point (details below)</td></tr>
+          <tr><td><strong>Intelligent Mail package barcode (IMpb)</strong></td><td>The long barcode on USPS package labels</td><td>Tracking number, service type, mail class, Mailer ID, serial, destination ZIP Code and check digit</td></tr>
+          <tr><td><strong>Intelligent Mail matrix barcode (IMmb)</strong></td><td>The small square barcode, usually printed twice, on USPS package labels</td><td>The same tracking and service details as the IMpb, checked against it when both are read</td></tr>
+          <tr><td><strong>Intelligent Mail container barcode (IMcb)</strong></td><td>Under USPS SCAN REQUIRED on pallet and container labels, as a long or square barcode</td><td>Mailer ID and container serial number</td></tr>
+          <tr><td><strong>Intelligent Mail tray label barcode (IMtb)</strong></td><td>The 24-digit barcode on tray, tub and sack labels</td><td>Destination ZIP Code, contents (CIN), Mailer ID and tray serial number</td></tr>
+          <tr><td><strong>10-digit tray label barcode</strong></td><td>Older tray and sack labels, alone or above a 24-digit IMtb</td><td>Destination ZIP Code and contents (CIN); when both are read, the IMtb is shown and checked against it</td></tr>
+          <tr><td><strong>International tracking barcode (UPU S10)</strong></td><td>International labels and customs forms, for example EE 123 456 785 US</td><td>Service (such as EMS, registered or parcel), serial number and the issuing country</td></tr>
+          <tr><td><strong>Facing Identification Mark (FIM)</strong></td><td>Tall bars at the top of reply and PC Postage envelopes, left of the postage</td><td>Which mark it is (FIM A to E), the type of mail it is for and whether a barcode is expected</td></tr>
+          <tr><td><strong>POSTNET and PLANET (retired)</strong></td><td>Rows of tall and short bars on older reply mail and letters</td><td>POSTNET: ZIP Code, ZIP+4 and delivery point. PLANET: its type and tracking number</td></tr>
+        </tbody>
+      </table>
+      <p>A barcode is named only when it passes every published USPS rule for its format. Anything else gives no postal result and does not use a free daily scan. When a mailpiece also has an IMb, the IMb is shown.</p>
+
       <h2>What is an Intelligent Mail barcode?</h2>
       <p>The USPS Intelligent Mail barcode, commonly called an <strong>IMb</strong>, is a 65-bar postal barcode used on letters, cards, and flats. USPS uses it to support automated mail sorting, identification, routing, and participating mail services.</p>
       <p>Each bar has one of four possible states:</p>
